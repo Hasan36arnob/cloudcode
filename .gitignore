@@ -2,3 +2,5 @@
 *.exe
 cloud_coding
 ./cloud_coding
+config.bat
+node_modules

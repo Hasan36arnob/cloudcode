@@ -9,6 +9,9 @@
     <link rel="stylesheet" href="{{.Static}}/css/styles.css">
     <link rel="stylesheet" href="{{.Static}}/css/resizer.css">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 </head>
 <body>
 
@@ -16,11 +19,11 @@
 
         <div class="header">
 
-            <!--company logo + multiple programming language selection option-->
-
             <div class="top_left">
-
-                <div class="logo"><span class="material-symbols-outlined">code_blocks</span></div>
+                <div class="logo">
+                    <span class="material-symbols-outlined">code_blocks</span>
+                    <span class="logo-text">CloudCode</span>
+                </div>
 
                 <div class="options">
                     <select name="language" id="language">
@@ -30,39 +33,98 @@
                         <option value="python">Python</option>
                     </select>
                 </div>
-
             </div>
 
-            <!--code compiler, submit code for remote compilation-->
-            <div class="run">
-                <button id="run"><span class="material-symbols-outlined">play_arrow</span>{{.LocRun}}</button>
+            <div class="top_center">
+                <div class="run">
+                    <button id="run"><span class="material-symbols-outlined">play_arrow</span>{{.LocRun}}</button>
+                </div>
             </div>
 
-            <!--share code link or invite friends to collaborate together, online live coding--->
-            <div class="share">
-                <button id="invite"><span class="material-symbols-outlined">person_add</span>{{.LocInvite}}</button>
-                <button id="search"><span class="material-symbols-outlined">manage_search</span></button>
+            <div class="top_right">
+                <div class="share">
+                    <button id="invite" title="{{.LocInvite}}"><span class="material-symbols-outlined">person_add</span>Invite</button>
+                    <button id="search" title="Search"><span class="material-symbols-outlined">search</span></button>
+                    <button id="settings" title="Settings"><span class="material-symbols-outlined">settings</span></button>
+                </div>
             </div>
 
         </div>
 
         <div class="wrapper">
 
-            <!---files,database,version control, settings, etc--->
             <div id="resizeExplorer" class="explorer resizable">
-                File explorer
+                <div class="explorer-header">
+                    <span>EXPLORER</span>
+                    <span class="material-symbols-outlined small-icon">more_horiz</span>
+                </div>
+                <div class="file-tree">
+                    <div class="tree-item folder open">
+                        <span class="material-symbols-outlined">keyboard_arrow_down</span>
+                        <span class="material-symbols-outlined">folder_open</span>
+                        <span>project</span>
+                    </div>
+                    <div class="tree-children">
+                        <div class="tree-item file active">
+                            <span class="material-symbols-outlined">draft</span>
+                            <span>main.go</span>
+                        </div>
+                        <div class="tree-item file">
+                            <span class="material-symbols-outlined">description</span>
+                            <span>README.md</span>
+                        </div>
+                        <div class="tree-item folder">
+                            <span class="material-symbols-outlined">keyboard_arrow_right</span>
+                            <span class="material-symbols-outlined">folder</span>
+                            <span>assets</span>
+                        </div>
+                    </div>
+                </div>
                 <div class="resizer resizer-r"></div>
             </div>
 
-            <!--actual programming code-->
-            <div class="code">
-                <textarea name="code" id="code" cols="30" rows="10" placeholder="write your code here"></textarea>
+            <div class="editor-container">
+                <div class="tabs">
+                    <div class="tab active">
+                        <span class="material-symbols-outlined small-icon">draft</span>
+                        <span>main.go</span>
+                        <span class="material-symbols-outlined small-icon close-tab">close</span>
+                    </div>
+                    <div class="tab">
+                        <span>README.md</span>
+                    </div>
+                </div>
+                <div class="code">
+                    <textarea name="code" id="code" spellcheck="false" placeholder="// Write your code here...
+package main
+
+import &quot;fmt&quot;
+
+func main() {
+    fmt.Println(&quot;Hello, World!&quot;)
+}"></textarea>
+                </div>
             </div>
 
-            <!--output window like a console or a terminal-->
-            <div class="output">
-                <label for="output" contenteditable="true">output goes here...</label>
-				{{range .Paragraphs}}<p>{{.}}</p>{{end}}
+            <div class="terminal-container">
+                <div class="terminal-header">
+                    <div class="terminal-tabs">
+                        <div class="terminal-tab active">TERMINAL</div>
+                        <div class="terminal-tab">OUTPUT</div>
+                        <div class="terminal-tab">DEBUG CONSOLE</div>
+                    </div>
+                    <div class="terminal-actions">
+                        <span class="material-symbols-outlined small-icon">add</span>
+                        <span class="material-symbols-outlined small-icon">delete</span>
+                        <span class="material-symbols-outlined small-icon">close</span>
+                    </div>
+                </div>
+                <div class="output" id="terminal-output">
+                    <div class="terminal-line">
+                        <span class="prompt">$</span> <span class="command">go run main.go</span>
+                    </div>
+                    {{range .Paragraphs}}<div class="terminal-line">{{.}}</div>{{end}}
+                </div>
             </div>
         </div>
 
